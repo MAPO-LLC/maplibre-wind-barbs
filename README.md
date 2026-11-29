@@ -1,4 +1,5 @@
 # MapLibre Wind Barbs
+[![](https://camo.githubusercontent.com/22f5cec938265f81c83f9a1dda675e7e511ad07aef179114e4d465b16dd1d9f1/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d4253445f332d2d436c617573652d626c75652e7376673f7374796c653d666c6174)](https://github.com/MAPO-LLC/maplibre-wind-barbs/blob/main/LICENSE.txt) [![](https://img.shields.io/npm/v/maplibre-wind-barbs?style=flat)](https://www.npmjs.com/package/maplibre-wind-barbs)
 
 A lightweight wind barb layer for [MapLibre GL JS](https://maplibre.org/). Render meteorological wind direction and speed as standard wind barb symbols using native MapLibre style expressions.
 
