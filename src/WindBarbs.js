@@ -1,49 +1,6 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /**
- * Options used to configure a {@link WindBarbs} instance.
- *
- * Property values used by `speedProperty`, `directionProperty`, and
- * `text.property` are MapLibre style expressions.
- *
- * @typedef {Object} WindBarbsOptions
- * @property {string} [sourceId='wind-barbs'] MapLibre GeoJSON source ID.
- * @property {string} [layerId='wind-barbs-symbols'] MapLibre wind-barb symbol layer ID.
- * @property {string} [fillColor='#ed4d00'] Fill color for the center circle.
- * @property {string} [strokeColor='#010101'] Outline color for the center circle.
- * @property {string} [barbColor='#000000'] Color used to draw the wind shaft, barbs, and flags.
- * @property {WindBarbsTextOptions} [text] Optional text-label configuration.
- * @property {import('maplibre-gl').ExpressionSpecification|null} [directionProperty=null]
- * MapLibre expression that evaluates to wind direction in degrees.
- * @property {import('maplibre-gl').ExpressionSpecification|null} [speedProperty=null]
- * MapLibre expression that evaluates to wind speed in `velocityUnit`.
- * @property {'mph'|'kmh'|'km/h'|'knots'|'kt'|'kts'} [velocityUnit='mph']
- * Unit used by the speed expression. Values are converted to knots for barb selection.
- * @property {number} [pointRadius=4] Radius of the center circle, in image pixels.
- * @property {number} [strokeWidth=2] Stroke width used to draw the SVG.
- * @property {number} [strokeLength=12] Length of the wind shaft, in image pixels.
- * @property {number} [barbSpacing=5] Spacing between barb and flag positions, in image pixels.
- * @property {number} [barbHeight=10] Height of each barb or flag, in image pixels.
- * @property {boolean} [forceDir=false] Draw the shaft even when wind speed is calm.
- * @property {number} [maxSpeed=200] Maximum wind speed, in `velocityUnit`, for which images are registered.
- * @property {number} [pixelRatio=1] Pixel ratio used when rasterizing and registering SVG images.
- * @property {number} [iconSize=1] MapLibre symbol icon scale.
- * @property {boolean} [allowOverlap=true] Allow wind-barb icons to overlap other symbols.
- * @property {import('maplibre-gl').FilterSpecification|null} [filter=null] Optional MapLibre filter applied to both symbol layers.
- * @property {string|null} [imagePrefix=null] Prefix for generated MapLibre image IDs. Defaults to a value derived from `layerId`; use a unique prefix for each instance.
- *
- * @typedef {Object} WindBarbsTextOptions
- * @property {boolean} [use=false] Whether to add a separate text symbol layer.
- * @property {string[]|null} [font=null] MapLibre text font stack. Use a font available in the map style.
- * @property {string} [color='#000'] Text color.
- * @property {string} [haloColor='#fff'] Text halo color.
- * @property {number} [haloWidth=1] Text halo width, in pixels.
- * @property {number} [haloBlur=1] Text halo blur, in pixels.
- * @property {import('maplibre-gl').ExpressionSpecification|null} [property=null]
- * MapLibre expression used to generate the label text.
- */
-
-/**
  * MapLibre GL JS wind-barb layer.
  *
  * The wind-barb drawing algorithm is adapted from the Leaflet WindBarbs

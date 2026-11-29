@@ -1,8 +1,8 @@
 # MapLibre Wind Barbs
 
-A lightweight wind-barb layer for [MapLibre GL JS](https://maplibre.org/). Render meteorological wind direction and speed as standard wind-barb symbols using native MapLibre style expressions.
+A lightweight wind barb layer for [MapLibre GL JS](https://maplibre.org/). Render meteorological wind direction and speed as standard wind barb symbols using native MapLibre style expressions.
 
-The wind-barb drawing algorithm is adapted from the original [Leaflet.windbarb](https://github.com/spatialsparks/Leaflet.windbarb) implementation by **Manuel Bär**. The MapLibre GL JS adaptation and ongoing development are by **MAPO LLC**.
+The wind barb drawing algorithm is adapted from the original [Leaflet.windbarb](https://github.com/spatialsparks/Leaflet.windbarb) implementation by **Manuel Bär**. The MapLibre GL JS adaptation and ongoing development are by **MAPO LLC**.
 
 ## Features
 
@@ -17,23 +17,23 @@ The wind-barb drawing algorithm is adapted from the original [Leaflet.windbarb](
 
 ## Requirements
 
-- MapLibre GL JS 3.0 or later.
+- MapLibre GL JS 6.0 or later.
 - A browser with `Blob`, `Image`, `URL.createObjectURL()`, and Canvas 2D support.
 - A MapLibre map with a loaded style before calling `add()`.
 
-MapLibre is a peer dependency. The library does not import or bundle MapLibre itself.
+MapLibre is a peer dependency. The library does not import or bundle MapLibre itself and assumes you already have it included in your source code.
 
 ## Installation
 
 ```bash
-npm install maplibre-wind-barbs maplibre-gl
+npm install maplibre-wind barbs
 ```
 
 ## Quick start
 
 ```javascript
 import maplibregl from 'maplibre-gl';
-import WindBarbs from 'maplibre-wind-barbs';
+import WindBarbs from 'maplibre-wind barbs';
 
 const map = new maplibregl.Map({
     container: 'map',
@@ -59,14 +59,12 @@ const windData = {
     ]
 };
 
-map.on('load', async () => {
+map.on('style.load', (event) => {
     const windBarbs = new WindBarbs(map, windData, {
         speedProperty: ['get', 'speed'],
         directionProperty: ['get', 'direction'],
         velocityUnit: 'mph'
-    });
-
-    await windBarbs.add();
+    }).add();
 });
 ```
 
@@ -74,15 +72,15 @@ map.on('load', async () => {
 
 All options are optional except `speedProperty` and `directionProperty`, which must be supplied as MapLibre expressions.
 
-| Option | Default | Description |
+| Option | Default | Type | Description |
 |---|---:|---|
-| `sourceId` | `'wind-barbs'` | GeoJSON source ID. |
-| `layerId` | `'wind-barbs-symbols'` | Wind-barb symbol layer ID. |
+| `sourceId` | `'wind barbs'` | GeoJSON source ID. |
+| `layerId` | `'wind barbs-symbols'` | Wind barb symbol layer ID. |
 | `imagePrefix` | Derived from `layerId` | Prefix used for registered image IDs. Use a unique prefix for each instance. |
 | `speedProperty` | `null` | MapLibre expression returning wind speed. Required. |
 | `directionProperty` | `null` | MapLibre expression returning wind direction in degrees. Required. |
 | `velocityUnit` | `'mph'` | Input speed unit: `mph`, `kmh`, `km/h`, `knots`, `kt`, or `kts`. |
-| `filter` | `null` | Optional MapLibre filter applied to both the wind-barb and text layers. |
+| `filter` | `null` | Optional MapLibre filter applied to both the wind barb and text layers. |
 | `fillColor` | `'#ed4d00'` | Center-circle fill color. |
 | `strokeColor` | `'#010101'` | Center-circle outline color. |
 | `barbColor` | `'#000000'` | Shaft, barb, and flag color. |
@@ -95,12 +93,12 @@ All options are optional except `speedProperty` and `directionProperty`, which m
 | `maxSpeed` | `200` | Maximum speed in `velocityUnit` for which images are registered. |
 | `pixelRatio` | `1` | Image rasterization and registration pixel ratio. |
 | `iconSize` | `1` | MapLibre icon scale. |
-| `allowOverlap` | `true` | Allow wind-barb icons to overlap other symbols. |
+| `allowOverlap` | `true` | Allow wind barb icons to overlap other symbols. |
 | `text` | See below | Optional text-label layer configuration. |
 
 ### Text options
 
-Set `text.use` to `true` to create a separate symbol layer for labels.
+Set `text.use` to `true` to create a separate symbol layer for labels. Refer to MapLibre documentation for layer styling: https://maplibre.org/maplibre-style-spec/layers/.
 
 | Option | Default | Description |
 |---|---:|---|
@@ -114,7 +112,7 @@ Set `text.use` to `true` to create a separate symbol layer for labels.
 
 ### Nested observations
 
-Because properties are MapLibre expressions, the library does not require a particular GeoJSON property structure.
+Because properties are MapLibre expressions, the library does not require a particular GeoJSON property structure. Here is an example of using data from [Synoptic Data](https://synopticdata.com).
 
 ```javascript
 const windBarbs = new WindBarbs(map, geojson, {
@@ -127,12 +125,12 @@ const windBarbs = new WindBarbs(map, geojson, {
         ['get', 'wind_direction_value_1', ['get', 'OBSERVATIONS']]
     ],
     velocityUnit: 'mph'
-});
-
-await windBarbs.add();
+}).add();
 ```
 
 ### Labels and filters
+
+The optional `text` layer can use any GeoJSON property value, not solely wind speed or direction.
 
 ```javascript
 const windBarbs = new WindBarbs(map, geojson, {
@@ -154,9 +152,7 @@ const windBarbs = new WindBarbs(map, geojson, {
         haloWidth: 1,
         haloBlur: 1
     }
-});
-
-await windBarbs.add();
+}).add();
 ```
 
 The `filter` is applied to both symbol layers. Set it to `null` using `setFilter(null)` to remove the filter.
@@ -167,9 +163,9 @@ The `filter` is applied to both symbol layers. Set it to `null` using `setFilter
 
 Creates a layer instance. `map` is a MapLibre GL JS map, `data` is a GeoJSON `FeatureCollection`, and `options` is the configuration object.
 
-### `await windBarbs.add()`
+### `windBarbs.add()`
 
-Registers the wind-barb images and adds the source and layers. Call after the MapLibre style has loaded. Returns the instance.
+Registers the wind barb images and adds the source and layers. Call after the MapLibre style has loaded. Returns the instance.
 
 ### `windBarbs.update(data)`
 
@@ -177,11 +173,11 @@ Replaces the GeoJSON data. Returns the instance.
 
 ### `windBarbs.setFilter(filter)`
 
-Changes the filter on the wind-barb layer and optional text layer. Pass `null` to clear it. Returns the instance.
+Changes the filter on the wind barb layer and optional text layer. Pass `null` to clear it. Returns the instance.
 
 ### `windBarbs.setVisibility(visible)`
 
-Shows or hides the wind-barb layer and optional text layer. Returns the instance.
+Shows or hides the wind barb layer and optional text layer. Returns the instance.
 
 ### `windBarbs.remove()`
 
@@ -212,26 +208,15 @@ const forecastBarbs = new WindBarbs(map, forecastData, {
     directionProperty: ['get', 'windDirection']
 });
 
-await stationBarbs.add();
-await forecastBarbs.add();
+stationBarbs.add();
+forecastBarbs.add();
 ```
-
-## Development
-
-```bash
-npm install
-npm run check
-npm test
-```
-
-The examples directory contains standalone browser examples. Serve the repository over HTTP; opening the HTML files directly with `file://` is not supported for ES module imports.
 
 ## Attribution
 
-The wind-barb drawing algorithm is adapted from **Leaflet.windbarb** by **Manuel Bär**:
+The wind barb drawing algorithm is adapted from **Manuel Bär's** original project for **Leaflet.windbarb**.
 
 - Original repository: https://github.com/spatialsparks/Leaflet.windbarb
-- Original live example: https://www.geonet.ch/leaflet-windbarb/
 
 The original project is licensed under the BSD 2-Clause License. Its copyright and license terms are retained in this distribution. The MapLibre GL JS adaptation is developed by MAPO LLC.
 

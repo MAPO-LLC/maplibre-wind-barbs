@@ -29,7 +29,7 @@
   "author": "MAPO LLC",
   "license": "BSD-2-Clause",
   "peerDependencies": {
-    "maplibre-gl": ">=3.0.0"
+    "maplibre-gl": "^6.0.0"
   },
   "peerDependenciesMeta": {
     "maplibre-gl": {
@@ -41,6 +41,6 @@
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
-    "maplibre-gl": "^5.0.0"
+    "maplibre-gl": "^6.0.0"
   }
 }
