@@ -1,0 +1,46 @@
+{
+  "name": "maplibre-wind-barbs",
+  "version": "0.1.0",
+  "description": "Wind barb symbols for MapLibre GL JS, with configurable expressions, styling, labels, and filters.",
+  "type": "module",
+  "main": "./src/WindBarbs.js",
+  "module": "./src/WindBarbs.js",
+  "exports": {
+    ".": "./src/WindBarbs.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/WindBarbs.js"
+  },
+  "keywords": [
+    "maplibre",
+    "maplibre-gl",
+    "wind",
+    "wind-barb",
+    "weather",
+    "mapping",
+    "gis"
+  ],
+  "author": "MAPO LLC",
+  "license": "BSD-2-Clause",
+  "peerDependencies": {
+    "maplibre-gl": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "maplibre-gl": "^5.0.0"
+  }
+}
