@@ -72,7 +72,7 @@ map.on('style.load', (event) => {
 
 All options are optional except `speedProperty` and `directionProperty`, which must be supplied as MapLibre expressions.
 
-| Option | Default | Type | Description |
+| Option | Default | Description |
 |---|---:|---|
 | `sourceId` | `'wind barbs'` | GeoJSON source ID. |
 | `layerId` | `'wind barbs-symbols'` | Wind barb symbol layer ID. |
