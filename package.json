@@ -1,6 +1,6 @@
 {
   "name": "maplibre-wind-barbs",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Wind barb symbols for MapLibre GL JS, with configurable expressions, styling, labels, and filters.",
   "type": "module",
   "main": "./src/WindBarbs.js",
