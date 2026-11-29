@@ -36,9 +36,9 @@ export default class WindBarbs {
         velocityUnit: 'mph',
         pointRadius: 4,
         strokeWidth: 2,
-        strokeLength: 12,
+        strokeLength: 13,
         barbSpacing: 5,
-        barbHeight: 10,
+        barbHeight: 15,
         forceDir: false,
         maxSpeed: 200,
         pixelRatio: 1,
@@ -56,6 +56,28 @@ export default class WindBarbs {
      * options are merged with their defaults.
      */
     constructor(map, data, options = {}) {
+        if (
+            !map ||
+            typeof map.getCanvas !== 'function' ||
+            typeof map.addSource !== 'function' ||
+            typeof map.addLayer !== 'function' ||
+            typeof map.getStyle !== 'function'
+        ) {
+            throw new TypeError('WindBarbs requires a valid MapLibre GL JS map instance.');
+        }
+
+        if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+            throw new TypeError('WindBarbs options must be an object.');
+        }
+
+        if (options.text !== undefined && (
+            options.text === null ||
+            typeof options.text !== 'object' ||
+            Array.isArray(options.text)
+        )) {
+            throw new TypeError('WindBarbs text options must be an object.');
+        }
+
         this.map = map;
         this.data = data;
 
@@ -81,6 +103,23 @@ export default class WindBarbs {
         this._handleStyleLoad = this._handleStyleLoad.bind(this);
     }
 
+    /**
+     * Validate if the parameter and its value are valid
+     * otherwise throw an error.
+     * 
+     * @param {any} value 
+     * @param {string} name 
+     * @param {number} min 
+     * @param {boolean} exclusive 
+     * @returns {boolean|TypeError}
+     */
+    _validateNumber(value, name, min = 0, exclusive = true) {
+        if (typeof value !== 'number' || !Number.isFinite(value) || (exclusive ? value <= min : value < min)) {
+            throw new TypeError(`${name} must be a finite number ${exclusive ? 'greater than' : 'greater than or equal to'} ${min}.`);
+        }
+
+        return true;
+    }
 
     /**
      * Round a wind speed to the nearest 5-knot increment.
@@ -217,6 +256,8 @@ export default class WindBarbs {
                 path(`M ${px},${py} H ${pt}`);
                 px = pt;
             }
+
+            pt = px - (2 * bs);
 
             // Draw 5-knot barb.
             if (b[5] === 1) {
@@ -385,20 +426,49 @@ export default class WindBarbs {
     }
 
     /**
+     * Validate data and options provided by user prior to building
+     * SVG and Maplibre layers.
+     *
+     * @returns {Promise<void>}
+     */
+    _install() {
+        if (
+            !this.data ||
+            typeof this.data !== 'object' ||
+            Array.isArray(this.data) ||
+            this.data.type !== 'FeatureCollection' ||
+            !Array.isArray(this.data.features)
+        ) {
+            throw new TypeError('Invalid GeoJSON was supplied; class expects a GeoJSON feature collection object.');
+        }
+
+        if (!Array.isArray(this.options.speedProperty) || !Array.isArray(this.options.directionProperty)) {
+            throw new TypeError('WindBarbs requires speedProperty and directionProperty to be MapLibre expression arrays.');
+        }
+
+        if (this.options.text.use && !Array.isArray(this.options.text.property)) {
+            throw new TypeError('WindBarbs text.use requires text.property to be a MapLibre expression array.');
+        }
+
+        this._validateNumber(this.options.maxSpeed, 'maxSpeed', 0, false);
+        this._validateNumber(this.options.pixelRatio, 'pixelRatio');
+        this._validateNumber(this.options.iconSize, 'iconSize');
+        this._validateNumber(this.options.pointRadius, 'pointRadius');
+        this._validateNumber(this.options.strokeWidth, 'strokeWidth');
+        this._validateNumber(this.options.strokeLength, 'strokeLength');
+        this._validateNumber(this.options.barbSpacing, 'barbSpacing');
+        this._validateNumber(this.options.barbHeight, 'barbHeight');
+
+        return this._start();
+    }
+
+    /**
      * Install the GeoJSON source, optional text layer, and wind-barb symbol layer
      * on the MapLibre map.
      *
      * @returns {Promise<void>}
      */
-    async _install() {
-        if (!this.options.speedProperty || !this.options.directionProperty) {
-            throw new Error('WindBarbs requires both speedProperty and directionProperty MapLibre expressions.');
-        }
-
-        if (this.options.text.use && !this.options.text.property) {
-            throw new Error('WindBarbs text.use requires a text.property MapLibre expression.');
-        }
-
+    async _start() {
         await this._registerImages();
 
         const factor = WindBarbs.unitToKnots(this.options.velocityUnit);

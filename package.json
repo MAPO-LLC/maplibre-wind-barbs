@@ -40,7 +40,12 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/geojson": "^7946.0.16",
+    "globals": "^17.14.0",
     "maplibre-gl": "^6.0.0"
+  },
+  "dependencies": {
+    "eslint": "^10.16.0"
   }
 }
