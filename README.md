@@ -72,29 +72,29 @@ map.on('style.load', (event) => {
 
 All options are optional except `speedProperty` and `directionProperty`, which must be supplied as MapLibre expressions.
 
-| Option | Type | Default | Description |
+| Option | Default | Description |
 |---|---:|---|
-| `sourceId` | `string` | `'wind barbs'` | GeoJSON source ID. |
-| `layerId` | `string` | `'wind barbs-symbols'` | Wind barb symbol layer ID. |
-| `imagePrefix` | `string` | Derived from `layerId` | Prefix used for registered image IDs. Use a unique prefix for each instance. |
-| `speedProperty` | `array?` | `null` | MapLibre expression returning wind speed. Required. |
-| `directionProperty` | `array?` | `null` | MapLibre expression returning wind direction in degrees. Required. |
-| `velocityUnit` | `string` | `'mph'` | Input speed unit: `mph`, `kmh`, `km/h`, `knots`, `kt`, or `kts`. |
-| `filter` | `array?` | `null` | Optional MapLibre filter applied to both the wind barb and text layers. |
-| `fillColor` | `string` | `'#ed4d00'` | Center-circle fill color. |
-| `strokeColor` | `string` | `'#010101'` | Center-circle outline color. |
-| `barbColor` | `string` | `'#000000'` | Shaft, barb, and flag color. |
-| `pointRadius`  | `int` | `4` | Center-circle radius in image pixels. |
-| `strokeWidth` | `int` | `2` | SVG stroke width. |
-| `strokeLength` | `int` | `13` | Wind shaft length in image pixels. |
-| `barbSpacing` | `int` | `5` | Spacing between barb positions in image pixels. |
-| `barbHeight`  | `int` | `15` | Barb and flag height in image pixels. |
-| `forceDir` | `boolean` | `false` | Draw the shaft when wind speed is calm. |
-| `maxSpeed` | `int` | `200` | Maximum speed in `velocityUnit` for which images are registered. |
-| `pixelRatio` | `int` | `1` | Image rasterization and registration pixel ratio. |
-| `iconSize` | `int` | `1` | MapLibre icon scale. |
-| `allowOverlap` | `boolean` | `true` | Allow wind barb icons to overlap other symbols. |
-| `text` | `object` | See below | Optional text-label layer configuration. |
+| `sourceId` | `'wind barbs'` | GeoJSON source ID. |
+| `layerId` | `'wind barbs-symbols'` | Wind barb symbol layer ID. |
+| `imagePrefix` | Derived from `layerId` | Prefix used for registered image IDs. Use a unique prefix for each instance. |
+| `speedProperty` | `null` | MapLibre expression returning wind speed. Required. |
+| `directionProperty` | `null` | MapLibre expression returning wind direction in degrees. Required. |
+| `velocityUnit` | `'mph'` | Input speed unit: `mph`, `kmh`, `km/h`, `knots`, `kt`, or `kts`. |
+| `filter` | `null` | Optional MapLibre filter applied to both the wind barb and text layers. |
+| `fillColor` | `'#ed4d00'` | Center-circle fill color. |
+| `strokeColor` | `'#010101'` | Center-circle outline color. |
+| `barbColor` | `'#000000'` | Shaft, barb, and flag color. |
+| `pointRadius` | `4` | Center-circle radius in image pixels. |
+| `strokeWidth` | `2` | SVG stroke width. |
+| `strokeLength` | `12` | Wind shaft length in image pixels. |
+| `barbSpacing` | `5` | Spacing between barb positions in image pixels. |
+| `barbHeight` | `10` | Barb and flag height in image pixels. |
+| `forceDir` | `false` | Draw the shaft when wind speed is calm. |
+| `maxSpeed` | `200` | Maximum speed in `velocityUnit` for which images are registered. |
+| `pixelRatio` | `1` | Image rasterization and registration pixel ratio. |
+| `iconSize` | `1` | MapLibre icon scale. |
+| `allowOverlap` | `true` | Allow wind barb icons to overlap other symbols. |
+| `text` | See below | Optional text-label layer configuration. |
 
 ### Text options
 
